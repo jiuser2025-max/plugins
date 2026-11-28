@@ -12,6 +12,19 @@
       "downloads": 0,
       "likes": 0,
       "updated": 0
+    },
+    {
+      "id": "org.harness.scheduler",
+      "name": "定时任务",
+      "version": "1.0.0",
+      "tag": "官方",
+      "desc": "到点自动向对话发送 AI 消息：单次/间隔/每天/每周/每月/cron 六种触发规则，多目标投递与后台任务；提供设置页管理、技能与 schedule_* AI 工具。宿主触发循环随插件安装/启停生效，卸载即全功能消失。",
+      "download": "https://raw.githubusercontent.com/jiuser2025-max/plugins/main/plugins/org.harness.scheduler-1.0.0.zip",
+      "sha256": "ef5e8c29164f13d6e8af1cd9d4382d5235c03a3fe4f0a63f3bf9e3f57335f991",
+      "category": "工具",
+      "downloads": 0,
+      "likes": 0,
+      "updated": 0
     }
   ],
   "skills": [
@@ -22,14 +35,6 @@
       "version": "1.1.0",
       "author": "example",
       "instructions": "用户给出会议记录、讨论要点或流水账内容，要求整理成 Word 文档时，按以下规范输出：\n\n【结构】\n1. 标题＝主题＋文档类型（如「产品评审会议纪要」），主题不明确时先向用户确认。\n2. 开头一段 2–3 句概述：时间、参与人、核心结论；用户没提供的时间/人员写「待补充」并提醒。\n3. 正文分节，节用小标题（【议题】【决定】【待办】等），节内要点逐条编号。\n4. 待办必须有负责人与期限，用户没说的写「待定」并明确提醒。\n\n【成文规则】\n- 只改写不编造：内容全部来自用户输入，拿不准的原文照抄并标注。\n- 每条要点独立成行，不把多个议题挤进一段；术语、数字、人名保持原样。\n\n【流程】\n1. 内容多或含糊时，先复述你理解的结构请用户确认，再生成。\n2. 用 docx_write 生成，文件名用主题命名（如 产品评审会议纪要.docx），成功后把返回的完整路径告诉用户。"
-    },
-    {
-      "id": "harness-scheduler-skill",
-      "name": "定时任务技能",
-      "desc": "教 AI 正确使用内置定时任务工具（schedule_list/save/chats/info/启停/删除）：六种触发规则、目标对话/后台运行、配置文件必选、50 字命名与重启用规则",
-      "version": "1.0.0",
-      "author": "harness",
-      "instructions": "适用场景：用户想创建、查看、修改、启停或删除定时任务（到点自动向对话发送 AI 消息），例如\"每天早上8点给我发天气预报\"、\"帮我建个每30分钟提醒一次的任务\"。\n\n可用工具：\n- schedule_list()：列出全部任务，每行 \"id|名称|规则|目标|状态\"。\n- schedule_chats()：列出全部对话，每行 \"id|标题\"（284，targetChatIds 的 id 从这里拿）。\n- schedule_save(taskId, name, kind, ...)：新建或修改任务。新建传空 taskId；修改必须先用 schedule_list 拿到真实 id。返回 ok 或错误说明。name 可以留空，宿主按「规则·内容首句」自动生成（如「每天 08:00·喝水提醒」）；名称最长 50 字，超长自动截断。\n- schedule_info(taskId)：查单个任务的运行信息（上次触发时间、累计次数、失败次数、下次触发时间）。\n- schedule_set_enabled(taskId, on)：启用/停用任务。\n- schedule_delete(taskId)：删除任务。\n\nschedule_save 参数与 kind 规则：\n- kind=once：单次任务，dateAt 填 \"MM-dd\" 或 \"今天/明天\"，hour+minute 指定时刻。\n- kind=interval：间隔循环，intervalMin 为分钟数（1~10080）。\n- kind=daily：每天 hour:minute。\n- kind=weekly：每周 weekDay 触发（1=周一 … 7=周日），时刻 hour:minute。\n- kind=monthly：每月 monthDay 号（1~28），时刻 hour:minute。\n- kind=custom：cron 表达式（五段 分 时 日 月 周）。每段支持 数字、*、a-b、*/n（步进）、逗号列表；周字段 0 或 7 都=周日、1=周一（与 kind=weekly 的 1=周一 一致）。非法表达式保存时会被拒绝并附格式说明。\n- targetChatIds：目标对话 id 数组，如 [\"c_xxx\"]（JSON 数组或逗号分隔均可）。**不传/传空 = 默认投送到当前对话（原会话）**——用户没指定投送会话时无需调 schedule_chats，直接不传即可；仅当用户明确要求投送到别的对话时才传对应 id（id 从 schedule_chats 拿，禁止凭记忆猜 id）。\n- background：\"true\" = 仅后台运行，不投递任何对话（299）——用户明确要求「后台运行/别发到对话里/只记录不打扰」的统计、抓取、探活类任务传此参数；更新任务时传 background=true 会清空旧目标转为后台。后台任务到点只运行不发言，卡片显示「无投递会话」。\n- profileName：使用配置文件名，必选（293 起无「跟随当前」语义）；不传 = 自动选第一个配置文件；传不存在的名会被拒绝并附可用清单。\n- prompt：到点发送的正文，必填，写「AI 对用户说的话」（提醒/汇报内容），会以 AI 消息气泡直接出现在目标对话里（不再触发一轮 AI 回复）；想说话自然带称呼即可。\n\n注意事项：\n- 修改/启停/删除/查详情前先 schedule_list 拿 id，禁止凭记忆猜 id。\n- 建任务成功后把任务名、规则、目标复述给用户。\n- 时间用 24 小时制；用户说\"早上8点\"就是 8:00 而不是 20:00。\n- 一次性任务执行过后（卡片标「已执行」）重新启用会被拒绝：须先用 schedule_save 改 dateAt 到未来日期再启用。\n- 用户说「后台运行/不投递/别发到对话」时 schedule_save 传 background=\"true\"，不要传 targetChatIds。"
     }
   ]
 }
