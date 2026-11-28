@@ -12,19 +12,6 @@
       "downloads": 0,
       "likes": 0,
       "updated": 0
-    },
-    {
-      "id": "org.harness.scheduler",
-      "name": "定时任务",
-      "version": "1.0.0",
-      "tag": "官方",
-      "desc": "到点自动向对话发送 AI 消息：单次/间隔/每天/每周/每月/cron 六种触发规则，多目标投递与后台任务；提供设置页管理、技能与 schedule_* AI 工具。宿主触发循环随插件安装/启停生效，卸载即全功能消失。",
-      "download": "https://raw.githubusercontent.com/jiuser2025-max/plugins/main/plugins/org.harness.scheduler-1.0.0.zip",
-      "sha256": "ef5e8c29164f13d6e8af1cd9d4382d5235c03a3fe4f0a63f3bf9e3f57335f991",
-      "category": "工具",
-      "downloads": 0,
-      "likes": 0,
-      "updated": 0
     }
   ],
   "skills": [
