@@ -12,6 +12,19 @@
       "downloads": 0,
       "likes": 0,
       "updated": 0
+    },
+    {
+      "id": "org.harness.wasm-lua",
+      "name": "WASM Lua 运行时",
+      "version": "1.1.0",
+      "tag": "社区",
+      "desc": "Go(gopher-lua) 编译为 wasip1 reactor 的 Lua 5.1 解释器插件：lua_exec/lua_version 双工具，WASI 最小沙箱（无文件无网络），单次执行超时 20s（I3 资源钳制）。",
+      "download": "https://raw.githubusercontent.com/jiuser2025-max/plugins/main/plugins/org.harness.wasm-lua-1.1.0.zip",
+      "sha256": "9294f638d9c548f868cf80fcf2abbf3f5eeab1f2b14f743b3423934b64c6e600",
+      "category": "工具",
+      "downloads": 0,
+      "likes": 0,
+      "updated": 1795921901003
     }
   ],
   "skills": [
